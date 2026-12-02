@@ -32,7 +32,7 @@ resources:
       endpoint: DEFRA
       type: github
       name: defra/fcp-pipeline-common
-      ref: 1f2e89efb445f50feb023e743f24602f577798fd
+      ref: refs/heads/feature/mm-separate-environment-promotion
 
 extends:
   template: fcp-common-pipeline.yaml@templates
