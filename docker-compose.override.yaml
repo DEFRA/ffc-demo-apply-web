@@ -10,7 +10,6 @@ services:
       - redis
     ports:
       - "3000:3000"
-      - "9010:9229"
     volumes:
       - ./app:/home/node/app
       - ./scripts:/home/node/scripts
