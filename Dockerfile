@@ -15,7 +15,7 @@ COPY --chown=node:node package*.json ./
 RUN npm install
 COPY --chown=node:node . .
 RUN npm run build
-CMD [ "npm", "run", "start:watch" ]
+CMD [ "npm", "run", "start:watch:container" ]
 
 # Production
 FROM defradigital/node:${PARENT_VERSION} AS production
