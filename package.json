@@ -19,6 +19,18 @@
     "test:watch": "PORT=0 node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage=false --onlyChanged --watch --runInBand",
     "test:unit-watch": "PORT=0 node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathPatterns=test/unit --coverage=false --onlyChanged --watch",
     "test:lint": "standard --fix",
+
+    "ci:test": "jest --runInBand --forceExit",
+    "ci:test:lint": "eslint",
+    "ci:test:lint:fix": "eslint --fix",
+    
+    "local:dev": "nodemon --inspect=127.0.0.1 --ext js app/index.js",
+    "local:watch": "npm-run-all --parallel build:watch start:nodemon",
+    "local:debug": "node --inspect-brk=127.0.0.1 app/index.js",
+    "local:test": "jest --onlyChanged --watch",
+    "local:test:watch": "jest --coverage=false --onlyChanged --watch --runInBand",
+    "local:test:debug": "node --inspect-brk=127.0.0.1 ./node_modules/jest/bin/jest.js --runInBand --no-cache --watch",
+
     "test:debug": "node --inspect-brk=127.0.0.1 ./node_modules/jest/bin/jest.js --coverage=false --onlyChanged --watch --runInBand --no-cache",
     "start:watch": "npm-run-all --parallel build:watch start:nodemon",
     "start:debug": "nodemon --inspect-brk=127.0.0.1 --ext css,js,njk --legacy-watch app/index.js",
