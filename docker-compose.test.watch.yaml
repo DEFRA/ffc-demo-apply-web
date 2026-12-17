@@ -1,7 +1,7 @@
 services:
   ffc-demo-apply-web:
     command: >
-      sh -c "npm run test:watch"
+      sh -c "npm run local:watch"
     volumes:
       - ./app:/home/node/app
       - ./.git:/home/node/.git
