@@ -1,7 +1,7 @@
 version: '3.8'
 services:
   ffc-demo-apply-web:
-    command: npm run start:watch:container
+    command: npm run start:watch
     build:
       target: development
     image: ffc-demo-apply-web
