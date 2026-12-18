@@ -1,7 +1,7 @@
 {
   "name": "ffc-demo-apply-web",
   "description": "Digital service mock to claim public money in the event property subsides into mine shaft.",
-  "version": "2.3.3",
+  "version": "2.3.4",
   "homepage": "https://github.com/DEFRA/ffc-demo-apply-web",
   "repository": {
     "type": "git",
@@ -11,24 +11,27 @@
   "type": "module",
   "scripts": {
     "build": "webpack",
-    "build:watch": "webpack --watch",
-    "pretest": "npm run test:lint",
-    "test": "PORT=0 node --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "test:integration": "PORT=0 node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathPatterns=test/integration",
-    "test:unit": "PORT=0 node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathPatterns=test/unit",
-    "test:watch": "PORT=0 node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage=false --onlyChanged --watch --runInBand",
-    "test:unit-watch": "PORT=0 node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathPatterns=test/unit --coverage=false --onlyChanged --watch",
-    "test:lint": "standard --fix",
-    "test:debug": "node --inspect-brk=0.0.0.0 ./node_modules/jest/bin/jest.js --coverage=false --onlyChanged --watch --runInBand --no-cache",
-    "start:watch": "npm-run-all --parallel build:watch start:nodemon",
-    "start:debug": "nodemon --inspect-brk=0.0.0.0 --ext css,js,njk --legacy-watch app/index.js",
-    "start:nodemon": "nodemon --inspect=0.0.0.0 --ext css,js,njk --legacy-watch app/index.js"
+    "build:watch": "webpack --watch --stats errors-warnings",
+
+    "app:run" : "node app/index.js",
+
+    "ci:test": "jest --runInBand --forceExit",
+    "ci:test:lint": "eslint",
+    "ci:test:lint:fix": "eslint --fix",
+    
+    "local:server:watch": "node --watch-path=app --watch-path=package.json --watch-preserve-output app/index.js",
+    "local:watch": "npm-run-all --parallel build:watch local:server:watch",
+    "local:debug": "node --inspect-brk=127.0.0.1 app/index.js",
+    "local:test": "jest --onlyChanged --watch",
+    "local:test:watch": "jest --coverage=false --onlyChanged --watch --runInBand",
+    "local:test:debug": "node --inspect-brk=127.0.0.1 ./node_modules/jest/bin/jest.js --runInBand --no-cache --watch"
   },
   "author": "Defra FCP Platform",
   "contributors": [
     "Farshid Mirza farsid.mirza@defra.gov.uk",
     "John Watson john.watson2@rpa.gov.uk",
-    "Martin Mitchell martin.mitchell@defra.gov.uk"
+    "Martin Mitchell martin.mitchell@defra.gov.uk",
+    "san-desh-defra sanket.deshpande@defra.gov.uk"
   ],
   "license": "OGL-UK-3.0",
   "dependencies": {
@@ -79,7 +82,8 @@
   "overrides": {
     "@hapi/content": "6.0.3",
     "@grpc/grpc-js": "1.14.5",
-    "fast-xml-parser": "5.12.0",
+    "@azure/core-xml": "^1.6.1",
+    "fast-xml-parser": "^5.12.1",
     "jest-config": {
       "glob": "14.0.2"
     },
