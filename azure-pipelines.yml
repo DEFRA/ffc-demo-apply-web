@@ -32,7 +32,7 @@ resources:
       endpoint: DEFRA
       type: github
       name: defra/fcp-pipeline-common
-      ref: 'feature/vulnerable-debugger-port-config'
+      # ref: 'feature/vulnerable-debugger-port-config'
 
 extends:
   template: fcp-common-pipeline.yaml@templates
