@@ -12,10 +12,13 @@
   "scripts": {
     "build": "webpack",
     "build:watch": "webpack --watch --stats errors-warnings",
-    "app:run": "node app/index.js",
+
+    "app:run" : "node app/index.js",
+
     "ci:test": "jest --runInBand --forceExit",
     "ci:test:lint": "eslint",
     "ci:test:lint:fix": "eslint --fix",
+    
     "local:server:watch": "node --watch-path=app --watch-path=package.json --watch-preserve-output app/index.js",
     "local:watch": "npm-run-all --parallel build:watch local:server:watch",
     "local:debug": "node --inspect-brk=127.0.0.1 app/index.js",
@@ -58,11 +61,11 @@
     "@hapi/code": "^9.0.3",
     "@hapi/lab": "^26.0.0",
     "blipp": "4.0.2",
-    "clean-webpack-plugin": "^1.0.1",
+    "clean-webpack-plugin": "^4.0.0",
     "css-loader": "7.1.2",
     "eslint-plugin-jest": "^29.12.1",
     "file-loader": "6.2.0",
-    "html-webpack-plugin": "^5.3.1",
+    "html-webpack-plugin": "^5.6.4",
     "jest": "^30.4.2",
     "jest-junit": "^17.0.0",
     "mini-css-extract-plugin": "2.9.4",
@@ -71,7 +74,7 @@
     "resolve-url-loader": "5.0.0",
     "sass": "1.93.2",
     "sass-loader": "16.0.5",
-    "standard": "^12.0.1",
+    "standard": "^17.1.2",
     "style-loader": "4.0.0",
     "webpack": "^5.102.0",
     "webpack-cli": "6.0.1"
