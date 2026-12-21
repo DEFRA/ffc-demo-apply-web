@@ -1,6 +1,6 @@
 services:
   ffc-demo-apply-web:
-    command: npm run start:watch
+    command: npm run local:watch
     build:
       target: development
     image: ffc-demo-apply-web-development
