@@ -1,0 +1,17 @@
+services:
+  ffc-demo-apply-web:
+    build:
+      context: .
+      target: development
+    image: ffc-demo-apply-web-development
+    container_name: ffc-demo-apply-web
+    command: ["/bin/sh", "-c", "npm run ci:test"]
+    environment:
+      NODE_ENV: test
+      NODE_OPTIONS: "${NODE_OPTIONS:-} --experimental-vm-modules"
+      COOKIE_PASSWORD: cookiecookiecookiecookiecookiecookie
+    volumes:
+      - ./test:/home/node/test
+      - ./test-output:/home/node/test-output
+      - ./jest.config.js:/home/node/jest.config.js
+      - ./package.json:/home/node/package.json
